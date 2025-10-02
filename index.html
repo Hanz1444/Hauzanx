@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animasi Keren — Demo</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #0f172a;   /* gelap biru */
+      --bg2: #4f46e5;   /* ungu */
+      --accent: #f59e0b;/* kuning hangat */
+      --glass: rgba(255,255,255,0.06);
+    }
+
+    /* Reset singkat */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 500px at 10% 20%, rgba(79,70,229,0.18), transparent 8%),
+                  radial-gradient(900px 400px at 90% 80%, rgba(245,158,11,0.06), transparent 10%),
+                  linear-gradient(135deg,var(--bg1), #0b1220 40%, var(--bg2));
+      color: #e6eef8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      gap:24px;
+      overflow:hidden;
+    }
+
+    /* floating blobs background */
+    .blob {
+      position:absolute;
+      border-radius:50%;
+      filter: blur(40px) saturate(120%);
+      opacity:0.6;
+      mix-blend-mode: screen;
+      animation: float 12s ease-in-out infinite;
+      will-change: transform;
+    }
+    .blob.b1{width:420px;height:420px;left:-120px;top:-80px;background:linear-gradient(180deg,#7c3aed,#4f46e5); animation-duration:18s;}
+    .blob.b2{width:360px;height:360px;right:-100px;bottom:-120px;background:linear-gradient(180deg,#f97316,#fb923c); animation-duration:14s; animation-delay:2s; opacity:0.45;}
+    .blob.b3{width:220px;height:220px;left:30%;top:60%;background:linear-gradient(180deg,#06b6d4,#3b82f6); animation-duration:16s; opacity:0.35;}
+
+    @keyframes float {
+      0%{ transform: translateY(0) translateX(0) }
+      50%{ transform: translateY(-30px) translateX(18px) }
+      100%{ transform: translateY(0) translateX(0) }
+    }
+
+    /* Main card */
+    .card {
+      position:relative;
+      width:min(980px, 95vw);
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      gap:28px;
+      align-items:center;
+      padding:28px;
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px) saturate(120%);
+      overflow: hidden;
+    }
+
+    /* Image column */
+    .visual {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:10px;
+    }
+    .visual .frame{
+      width:100%;
+      aspect-ratio: 3/4;
+      border-radius:16px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition: transform .6s cubic-bezier(.2,.9,.3,1), box-shadow .4s;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+    }
+    .visual .frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform-origin: center;
+    }
+    .visual .frame:hover{
+      transform: translateY(-8px) rotate(-0.7deg) scale(1.02);
+      box-shadow: 0 22px 50px rgba(2,6,23,0.6);
+    }
+
+    /* Content column */
+    .content{
+      padding-right:8px;
+    }
+
+    .kicker{
+      display:inline-block;
+      font-weight:700;
+      font-size:0.86rem;
+      background: linear-gradient(90deg,#fff,#fff0);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      margin-bottom:16px;
+      letter-spacing:1px;
+      background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(255,255,255,0));
+      border: 1px solid rgba(245,158,11,0.08);
+    }
+
+    /* animated heading (wave + gradient) */
+    .title{
+      font-size:2.4rem;
+      line-height:1.02;
+      font-weight:900;
+      letter-spacing:-0.5px;
+      margin-bottom:14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .title .glow{
+      position:relative;
+      background: linear-gradient(90deg,#fff 0%, #e6f0ff 40%, rgba(255,255,255,0.2) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      animation: shimmer 3.2s linear infinite;
+    }
+    @keyframes shimmer{
+      0%{ background-position: -200% 0; }
+      100%{ background-position: 200% 0; }
+    }
+
+    /* sub heading typewriter */
+    .typing {
+      font-weight:500;
+      margin-bottom:20px;
+      color:rgba(230,238,248,0.9);
+      font-size:1.05rem;
+      min-height:26px;
+    }
+    .cursor {
+      display:inline-block;
+      width:2px;
+      height:1.1em;
+      background:var(--accent);
+      margin-left:6px;
+      animation: blink 1s steps(2,start) infinite;
+      vertical-align:middle;
+    }
+    @keyframes blink { 50% { opacity:0 } }
+
+    /* description */
+    .desc{
+      color: rgba(230,238,248,0.78);
+      line-height:1.6;
+      margin-bottom:22px;
+    }
+
+    /* buttons */
+    .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      border: none;
+      text-decoration:none;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      color: #fff;
+    }
+    .btn.primary{
+      background: linear-gradient(90deg,var(--accent), #ffb86b);
+      color: #081028;
+      box-shadow: 0 10px 30px rgba(245,158,11,0.22);
+    }
+    .btn.ghost{
+      border:1px solid rgba(255,255,255,0.06);
+      color: #eaf2ff;
+      background: transparent;
+    }
+    .btn:hover { transform: translateY(-6px); }
+
+    /* small foot */
+    .meta{
+      margin-top:18px;
+      color:rgba(230,238,248,0.5);
+      font-size:0.9rem;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:20px; gap:18px; }
+      .visual{ order:2 }
+      .content{ order:1 }
+      .title{ font-size:1.6rem }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- decorative blobs -->
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-label="Kartu promosi dengan animasi">
+    <div class="visual">
+      <div class="frame" title="Ganti gambar di src jika mau">
+        <!-- Ganti 'your-image.jpg' dengan alamat gambar yang ingin digunakan -->
+        <img src="your-image.jpg" alt="Ilustrasi produk" onerror="this.style.opacity=.08; this.style.filter='blur(2px)'; this.closest('.frame').insertAdjacentHTML('beforeend','<div style=&quot;color:rgba(230,238,248,0.5);position:absolute;font-weight:600;&quot;>Ganti your-image.jpg</div>')">
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="kicker">DESAIN & ANIMASI</div>
+
+      <h1 class="title">
+        <span class="glow">Teks Keren Animatif</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" fill="rgba(255,255,255,0.9)"/>
+        </svg>
+      </h1>
+
+      <div class="typing" id="type"></div><span class="cursor" aria-hidden="true"></span>
+
+      <p class="desc">
+        Ini contoh layout modern dengan efek glassmorphism, background gradien, dan animasi halus.
+        Cocok untuk showcase produk, poster digital, atau header website. Ganti teks dan gambar sesuai kebutuhan.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#" id="cta">Lihat Detail</a>
+        <a class="btn ghost" href="#" id="demo">Download Gambar</a>
+      </div>
+
+      <div class="meta">Tip: ubah <code>your-image.jpg</code> di tag &lt;img&gt; untuk menampilkan gambarmu.</div>
+    </div>
+  </main>
+
+  <script>
+    // Simple typewriter that loops through phrases
+    const phrases = [
+      "Selamat datang — desain kece, animasi enak dilihat.",
+      "Teks ini mengetik sendiri, memberikan nuansa modern.",
+      "Ganti gambar, sesuaikan warna, dan pakai sesuka hati."
+    ];
+    const el = document.getElementById('type');
+    let p = 0, i = 0, forward = true;
+
+    function tick(){
+      const str = phrases[p];
+      if(forward){
+        i++;
+        if(i > str.length){ forward = false; setTimeout(tick, 900); return; }
+      } else {
+        i--;
+        if(i < 0){ forward = true; p = (p+1) % phrases.length; setTimeout(tick, 400); return; }
+      }
+      el.textContent = str.slice(0, i);
+      setTimeout(tick, forward ? 55 : 32);
+    }
+    tick();
+
+    // CTA hover micro-animation
+    document.getElementById('cta').addEventListener('mousemove', (e)=>{
+      const el = e.currentTarget;
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      el.style.transform = translateY(-4px) translateX(${(x-0.5)*6}px);
+    });
+    document.getElementById('cta').addEventListener('mouseleave', (e)=>{
+      e.currentTarget.style.transform = '';
+    });
+
+    // Demo button: try to download the displayed image
+    document.getElementById('demo').addEventListener('click', (ev)=>{
+      ev.preventDefault();
+      const img = document.querySelector('.frame img');
+      const src = img.getAttribute('src');
+      if(!src || src === 'your-image.jpg'){
+        alert('Ganti dulu src gambar (current: your-image.jpg) dengan path gambar yang ingin di-download.');
+        return;
+      }
+      // Tries to download by creating an anchor (may be blocked by CORS if remote)
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = 'gambar';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  </script>
+
+</body>
+</html>
